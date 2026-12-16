@@ -1,0 +1,35 @@
+{
+  "name": "profile",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "build:server": "tsc",
+    "build:client": "esbuild src/client/main.ts --bundle --format=iife --target=es2020 --outfile=public/js/main.js && esbuild src/client/admin.ts --bundle --format=iife --target=es2020 --outfile=public/js/admin.js",
+    "build:css": "tailwindcss -i src/styles/tailwind.css -o public/css/tailwind.css --minify",
+    "build": "npm run typecheck && npm run build:server && npm run build:client && npm run build:css",
+    "pull:supabase": "node scripts/pull-supabase.js"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "express-session": "1.19.0",
+    "memorystore": "1.6.8",
+    "multer": "2.2.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Runtime SQLite database, caches & uploads
+data/
+public/uploads/
+*.db
+*.db-shm
+*.db-wal
+
+# Local agent memory, archives & OS artifacts
+.agy-mem/
+Profile.rar
+*.rar
+*.zip
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Existing repo ignores
+.claude/
+.impeccable/
